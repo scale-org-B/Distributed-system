@@ -1,0 +1,21 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: output-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: output
+  template:
+    metadata:
+      labels:
+        app: output
+    spec:
+      containers:
+      - name: output
+        image: zhuangweikang/operator_image:0.01
+        ports:
+        - containerPort: 2030
